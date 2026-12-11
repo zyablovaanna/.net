@@ -6,6 +6,8 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
     <ItemGroup>
+        <PackageReference Include="AutoMapper" Version="17.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.12" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.*">
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -27,5 +29,9 @@
     <ItemGroup>
       <ProjectReference Include="..\Context\Context.csproj" />
       <ProjectReference Include="..\Data\Data.csproj" />
+      <ProjectReference Include="..\Recipes.BL\Recipes.BL.csproj" />
+    </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Settings\" />
     </ItemGroup>
 </Project>

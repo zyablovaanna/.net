@@ -25,7 +25,6 @@ public class RecipesContext : DbContext
         mb.Entity<UserRoleEntity>(e =>
         {
             e.ToTable("RolesUser");
-            //e.HasIndex(x => new { x.User, x.Role }).IsUnique();
             e.HasOne(x => x.User).WithMany(u => u.UserRoles);
             e.HasOne(x => x.Role).WithMany(r => r.UserRoles);
             
@@ -52,7 +51,7 @@ public class RecipesContext : DbContext
         mb.Entity<CompositionEntity>(e =>
         {
             e.ToTable("Composition");
-            //e.HasIndex(x => new { x.Recipe, x.Ingredient }).IsUnique();
+
             e.HasOne(x => x.Recipe).WithMany(r => r.Compositions)
                 .OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.Ingredient).WithMany(i => i.Compositions)
@@ -64,7 +63,7 @@ public class RecipesContext : DbContext
         mb.Entity<RecipeRatingEntity>(e =>
         {
             e.ToTable("Rating");
-            //e.HasIndex(x => new { x.User, x.Recipe }).IsUnique();
+
             e.HasOne(x => x.User).WithMany(u => u.Ratings)
                 .OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.Recipe).WithMany(r => r.Ratings)
@@ -75,7 +74,7 @@ public class RecipesContext : DbContext
         mb.Entity<FavoriteEntity>(e =>
         {
             e.ToTable("Favorites");
-            //e.HasIndex(x => new { x.User, x.Recipe }).IsUnique();
+
             e.HasOne(x => x.User).WithMany(u => u.Favorites)
                 .OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.Recipe).WithMany(r => r.Favorites)

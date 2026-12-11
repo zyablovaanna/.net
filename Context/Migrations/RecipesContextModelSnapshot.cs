@@ -307,9 +307,6 @@ namespace Context.Migrations
                     b.Property<DateTime>("BirthDay")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("CreationTime")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<DateOnly>("DateRegistration")
                         .HasColumnType("date");
 
@@ -325,9 +322,6 @@ namespace Context.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
-
-                    b.Property<DateTime>("ModificationTime")
-                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()

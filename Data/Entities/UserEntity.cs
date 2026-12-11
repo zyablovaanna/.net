@@ -4,9 +4,6 @@ namespace Data.Entities;
 
 public class UserEntity: BaseEntity
 {
-    public DateTime ModificationTime { get; set; } 
-    public DateTime CreationTime { get; set; }
-    
     public string Name { get; set; } = null!;
     public string Surname { get; set; } = null!;
     public string Login { get; set; } = null!;

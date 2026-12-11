@@ -1,42 +1,31 @@
-using Context.Context;
 using Serilog;
-using Microsoft.EntityFrameworkCore;
+using Recipes.Service.IoC;
 
+var configuration = new ConfigurationBuilder()
+    .AddJsonFile("appsettings.json", optional: false)
+    .Build();
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Host.UseSerilog((hostBuilderContext, loggerConfiguration) =>
-{
-    loggerConfiguration
-        .Enrich.WithCorrelationId()
-        .ReadFrom.Configuration(hostBuilderContext.Configuration);
-});
-
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
-    var xmlPath = System.IO.Path.Combine(AppContext.BaseDirectory, xmlFile);
-    
-    if (System.IO.File.Exists(xmlPath))
-    {
-        options.IncludeXmlComments(xmlPath);
-    }
-});
-
-builder.Services.AddDbContext<RecipesContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddControllers();
+SerilogConfigurator.ConfigureService(builder);
+SwaggerConfigurator.ConfigureServices(builder.Services);
+MapperConfigurator.ConfigureServices(builder.Services);
+DbContextConfigurator.ConfigureService(builder.Services, configuration);
+ServicesConfigurator.ConfigureService(builder.Services);
+// этап 2: AuthorizationConfigurator.ConfigureServices(builder.Services, configuration);
 
 var app = builder.Build();
 
 Log.Information("Starting up");
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+SerilogConfigurator.ConfigureApplication(app);
+SwaggerConfigurator.ConfigureApplication(app);
+DbContextConfigurator.ConfigureApplication(app);
+// этап 2: AuthorizationConfigurator.ConfigureApplication(app);
 
-app.UseSerilogRequestLogging();
+app.MapControllers();
 
 app.Run();
+
+public partial class Program { }
